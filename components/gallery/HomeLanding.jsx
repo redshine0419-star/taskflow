@@ -15,9 +15,7 @@ const SAMPLE_IMAGES = {
 }
 
 const NAV_ITEMS = [
-  { href: '/', label: '회사소개' },
   { href: '/business', label: '사업영역' },
-  { href: '/portfolio', label: '샘플' },
   { href: '/blog', label: '블로그' },
 ]
 
@@ -55,7 +53,7 @@ const STYLE = `
 .tg-home .navin{height:72px;display:flex;align-items:center;justify-content:space-between;position:relative}
 .tg-home .logo{font-size:20px;font-weight:900;letter-spacing:-.7px}.tg-home .logo span{color:var(--wine)}
 .tg-home .navlinks{display:flex;align-items:center;gap:27px;font-size:14px;font-weight:600;color:#645d60}
-.tg-home .navlinks .active{color:var(--ink)}.tg-home .navcta{background:var(--wine);color:white;padding:11px 17px;border-radius:999px}
+.tg-home .navcta{background:var(--wine);color:white;padding:11px 17px;border-radius:999px}
 .tg-home .nav-toggle{display:none;border:none;background:none;font-size:22px;color:var(--ink);cursor:pointer;padding:4px 2px;line-height:1}
 .tg-home .hero{position:relative;overflow:hidden;padding:86px 0 90px;background:
  radial-gradient(circle at 78% 22%,rgba(177,43,80,.16),transparent 27%),
@@ -109,7 +107,7 @@ export default function HomeLanding({ apps }) {
           <Link className="logo" href="/">Task<span>Grid</span></Link>
           <div className={`navlinks${menuOpen ? ' open' : ''}`}>
             {NAV_ITEMS.map((item) => (
-              <Link key={item.href} className={item.href === '/' ? 'active' : ''} href={item.href} onClick={() => setMenuOpen(false)}>
+              <Link key={item.href} href={item.href} onClick={() => setMenuOpen(false)}>
                 {item.label}
               </Link>
             ))}
@@ -231,7 +229,6 @@ export default function HomeLanding({ apps }) {
         <div className="container footerin">
           <div className="logo">Task<span>Grid</span></div>
           <div className="footlinks">
-            <Link href="/">회사소개</Link>
             <Link href="/business">사업영역</Link>
             <Link href="/portfolio">샘플</Link>
             <Link href="/blog">블로그</Link>
