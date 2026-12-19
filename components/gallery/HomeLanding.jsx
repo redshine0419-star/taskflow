@@ -1,3 +1,5 @@
+'use client'
+import { useState } from 'react'
 import Link from 'next/link'
 import { PRETENDARD_CSS_URL } from './edmTheme'
 
@@ -13,9 +15,7 @@ const SAMPLE_IMAGES = {
 }
 
 const NAV_ITEMS = [
-  { href: '/', label: '회사소개' },
   { href: '/business', label: '사업영역' },
-  { href: '/portfolio', label: '샘플' },
   { href: '/blog', label: '블로그' },
 ]
 
@@ -50,10 +50,11 @@ const STYLE = `
 .tg-home a{text-decoration:none;color:inherit}
 .tg-home .container{max-width:1160px;margin:auto;padding:0 24px}
 .tg-home nav{position:sticky;top:0;z-index:50;background:rgba(255,250,248,.88);backdrop-filter:blur(16px);border-bottom:1px solid rgba(233,225,228,.9)}
-.tg-home .navin{height:72px;display:flex;align-items:center;justify-content:space-between}
+.tg-home .navin{height:72px;display:flex;align-items:center;justify-content:space-between;position:relative}
 .tg-home .logo{font-size:20px;font-weight:900;letter-spacing:-.7px}.tg-home .logo span{color:var(--wine)}
 .tg-home .navlinks{display:flex;align-items:center;gap:27px;font-size:14px;font-weight:600;color:#645d60}
-.tg-home .navlinks .active{color:var(--ink)}.tg-home .navcta{background:var(--wine);color:white;padding:11px 17px;border-radius:999px}
+.tg-home .navcta{background:var(--wine);color:white;padding:11px 17px;border-radius:999px}
+.tg-home .nav-toggle{display:none;border:none;background:none;font-size:22px;color:var(--ink);cursor:pointer;padding:4px 2px;line-height:1}
 .tg-home .hero{position:relative;overflow:hidden;padding:86px 0 90px;background:
  radial-gradient(circle at 78% 22%,rgba(177,43,80,.16),transparent 27%),
  radial-gradient(circle at 12% 70%,rgba(255,214,224,.7),transparent 25%),
@@ -84,11 +85,16 @@ const STYLE = `
 .tg-home .project-body{padding:22px}.tg-home .tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:13px}.tg-home .tag{font-size:11px;font-weight:800;padding:5px 8px;border-radius:999px;background:#f9edf1;color:var(--wine)}.tg-home .project h3{font-size:17px;margin:0 0 7px}.tg-home .project p{font-size:13px;color:var(--muted);line-height:1.65;margin:0}.tg-home .demo{display:block;margin-top:17px;color:var(--wine);font-size:13px;font-weight:800}
 .tg-home .cta{padding:88px 24px;background:linear-gradient(135deg,#fce9ef,#fff6f4);text-align:center}.tg-home .cta h2{font-size:34px}.tg-home .cta p{color:var(--muted)}.tg-home .cta .btn{display:inline-block;margin-top:22px}
 .tg-home footer{background:#fff;border-top:1px solid var(--line)}.tg-home .footerin{padding:32px 0;display:flex;justify-content:space-between;gap:20px;align-items:center}.tg-home .footlinks{display:flex;gap:20px;color:var(--muted);font-size:13px}
-@media(max-width:850px){.tg-home .hero-grid{grid-template-columns:1fr}.tg-home .hero{padding-top:58px}.tg-home .hero-photo{height:390px}.tg-home .float-a{left:12px}.tg-home .float-b{right:12px}.tg-home .portfolio-grid{grid-template-columns:repeat(2,1fr)}.tg-home .why-grid{grid-template-columns:1fr}.tg-home .navlinks a:not(.navcta){display:none}}
+@media(max-width:850px){.tg-home .hero-grid{grid-template-columns:1fr}.tg-home .hero{padding-top:58px}.tg-home .hero-photo{height:390px}.tg-home .float-a{left:12px}.tg-home .float-b{right:12px}.tg-home .portfolio-grid{grid-template-columns:repeat(2,1fr)}.tg-home .why-grid{grid-template-columns:1fr}
+.tg-home .navlinks{display:none}
+.tg-home .navlinks.open{display:flex;flex-direction:column;align-items:flex-start;gap:16px;position:absolute;top:100%;left:0;right:0;background:var(--cream);padding:20px 24px;border-bottom:1px solid var(--line);box-shadow:0 14px 30px rgba(40,10,20,.08)}
+.tg-home .navlinks.open .navcta{align-self:stretch;text-align:center}
+.tg-home .nav-toggle{display:block}}
 @media(max-width:560px){.tg-home .container{padding:0 18px}.tg-home .navin{height:64px}.tg-home .navcta{padding:9px 13px}.tg-home .hero-grid{gap:30px}.tg-home .hero-photo{height:330px;border-radius:20px}.tg-home h1{font-size:42px}.tg-home .stats{grid-template-columns:1fr}.tg-home .services,.tg-home .portfolio-grid{grid-template-columns:1fr}.tg-home section{padding:68px 0}.tg-home .footerin{align-items:flex-start;flex-direction:column}.tg-home .footlinks{flex-wrap:wrap}}
 `
 
 export default function HomeLanding({ apps }) {
+  const [menuOpen, setMenuOpen] = useState(false)
   const featured = FEATURED_IDS.map((id) => apps.find((a) => a.id === id)).filter(Boolean)
 
   return (
@@ -99,14 +105,17 @@ export default function HomeLanding({ apps }) {
       <nav>
         <div className="container navin">
           <Link className="logo" href="/">Task<span>Grid</span></Link>
-          <div className="navlinks">
+          <div className={`navlinks${menuOpen ? ' open' : ''}`}>
             {NAV_ITEMS.map((item) => (
-              <Link key={item.href} className={item.href === '/' ? 'active' : ''} href={item.href}>
+              <Link key={item.href} href={item.href} onClick={() => setMenuOpen(false)}>
                 {item.label}
               </Link>
             ))}
-            <Link className="navcta" href="/portfolio">샘플 보기</Link>
+            <Link className="navcta" href="/portfolio" onClick={() => setMenuOpen(false)}>샘플 보기</Link>
           </div>
+          <button className="nav-toggle" onClick={() => setMenuOpen((v) => !v)} aria-label="메뉴 열기">
+            {menuOpen ? '✕' : '☰'}
+          </button>
         </div>
       </nav>
 
@@ -220,7 +229,6 @@ export default function HomeLanding({ apps }) {
         <div className="container footerin">
           <div className="logo">Task<span>Grid</span></div>
           <div className="footlinks">
-            <Link href="/">회사소개</Link>
             <Link href="/business">사업영역</Link>
             <Link href="/portfolio">샘플</Link>
             <Link href="/blog">블로그</Link>
