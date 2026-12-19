@@ -105,7 +105,6 @@ export default async function BlogIndex() {
           Task<span style={{ color: EDM.wine[600] }}>Grid</span>
         </span>
         <div style={{ display: 'flex', gap: 20 }}>
-          <Link href="/" style={{ fontSize: 13, color: EDM.text3, textDecoration: 'none' }}>회사소개</Link>
           <Link href="/business" style={{ fontSize: 13, color: EDM.text3, textDecoration: 'none' }}>사업영역</Link>
           <Link href="/portfolio" style={{ fontSize: 13, color: EDM.text3, textDecoration: 'none' }}>샘플</Link>
           <Link href="/blog" style={{ fontSize: 13, color: EDM.text3, textDecoration: 'none' }}>블로그</Link>
